@@ -1,0 +1,41 @@
+Problem Statement
+
+Given an integer n, your task is to compute the sum of squares of all natural numbers from 1 to n (inclusive).
+
+The sum is: 1^2 + 2^2 + 3^2 + ... + n^2
+
+Examples
+
+Input: n = 3
+Output: 14
+Explanation:
+1² + 2² + 3² = 1 + 4 + 9 = 14
+
+Input: n = 5
+Output: 55
+Explanation:
+1² + 2² + 3² + 4² + 5² = 1 + 4 + 9 + 16 + 25 = 55
+
+Constraints: 1 ≤ n ≤ 10^4
+
+Efficient Formula: Sum = n * (n + 1) * (2 * n + 1) / 6
+
+Time Complexity: O(1)
+Space Complexity: O(1)
+
+Java Solution: 
+class Solution {
+    public int squareSum(int n) {
+        return (n * (n + 1) * (2 * n + 1)) / 6;
+    }
+}
+
+For Larger Constraints:
+
+If n can be very large (e.g., 10^9), use long:
+
+class Solution {
+    public long squareSum(long n) {
+        return (n * (n + 1) * (2 * n + 1)) / 6;
+    }
+}
