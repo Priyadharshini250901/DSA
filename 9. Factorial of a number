@@ -1,0 +1,78 @@
+Problem Statement
+
+Given a positive integer n, find the factorial of n.
+
+Factorial of a number is defined as: n! = n * (n - 1) * (n - 2) * ... * 1
+Also, 0! = 1
+
+Examples:
+
+Input: n = 5
+Output: 120
+Explanation: 1 × 2 × 3 × 4 × 5 = 120
+
+Input: n = 4
+Output: 24
+Explanation: 1 × 2 × 3 × 4 = 24
+
+Constraints: 0 ≤ n ≤ 12
+
+C# Solution:
+
+class Solution
+{
+    public int factorial(int n)
+    {
+        int fact = 1;
+ 
+        while (n >= 2)
+        {
+            fact *= n;
+            n--;
+        }
+ 
+        return fact;
+    }
+}
+
+Alternative Using For Loop:
+class Solution
+{
+    public int factorial(int n)
+    {
+        int fact = 1;
+ 
+        for (int i = 2; i <= n; i++)
+        {
+            fact *= i;
+        }
+ 
+        return fact;
+    }
+}
+ 
+Recursive Solution:
+class Solution
+{
+    public int factorial(int n)
+    {
+        if (n == 0 || n == 1)
+            return 1;
+ 
+        return n * factorial(n - 1);
+    }
+}
+
+Complexity:
+Time Complexity: O(n)
+Space Complexity: O(1) for iterative solution
+Space Complexity: O(n) for recursive solution (call stack)
+
+Quick Reference:
+0! = 1
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
