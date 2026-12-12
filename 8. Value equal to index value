@@ -1,0 +1,59 @@
+Problem Statement
+
+Given an array arr. Your task is to find the elements whose value is equal to that of its index value (1-based indexing).
+
+Note: There can be more than one element in the array whose value is the same as its index. You need to include every such element's value. Follow 1-based indexing of the array.
+
+Examples
+
+Input: arr[] = [15, 2, 45, 4, 7]
+Output: [2, 4]
+
+Explanation:
+arr[2] = 2
+arr[4] = 4
+
+Both values are equal to their 1-based indices.
+
+Input: arr[] = [1]
+Output: [1]
+
+Explanation: arr[1] = 1
+
+Constraints:
+1 ≤ arr.size ≤ 10^5
+1 ≤ arr[i] ≤ 10^6
+
+C# Solution:
+
+using System.Collections.Generic;
+
+class Solution
+{
+    public List<int> valueEqualToIndex(int[] arr)
+    {
+        List<int> result = new List<int>();
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            if (arr[i] == i + 1) // 1-based indexing
+            {
+                result.Add(arr[i]);
+            }
+        }
+
+        return result;
+    }
+}
+
+Approach:
+1. Traverse the array.
+2. For each index i, compare:
+    arr[i] == i + 1
+    (i + 1 because indexing is 1-based in the problem statement.)
+3. If equal, add the element to the result list.
+4. Return the result.
+
+Complexity:
+Time Complexity: O(n)
+Space Complexity: O(k) where k is the number of matching elements.
