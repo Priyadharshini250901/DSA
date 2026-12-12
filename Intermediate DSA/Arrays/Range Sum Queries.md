@@ -8,22 +8,24 @@ Preprocess an array so the sum of any inclusive range `[left, right]` can be ret
 
 Store cumulative sums with an extra leading zero. The query result is `prefix[right + 1] - prefix[left]`.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class NumArray {
-    private final long[] prefix;
+    private readonly long[] prefix;
 
     public NumArray(int[] values) {
-        prefix = new long[values.length + 1];
-        for (int i = 0; i < values.length; i++) {
+        prefix = new long[values.Length + 1];
+        for (int i = 0; i < values.Length; i++) {
             prefix[i + 1] = prefix[i] + values[i];
         }
     }
 
     public long sumRange(int left, int right) {
-        if (left < 0 || right < left || right + 1 >= prefix.length) {
-            throw new IndexOutOfBoundsException("invalid range");
+        if (left < 0 || right < left || right + 1 >= prefix.Length) {
+            throw new IndexOutOfRangeException("invalid range");
         }
         return prefix[right + 1] - prefix[left];
     }

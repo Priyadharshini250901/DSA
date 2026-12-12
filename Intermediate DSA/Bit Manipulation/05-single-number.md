@@ -6,13 +6,15 @@ In an integer array where every value appears exactly twice except one value, fi
 ## Approach
 XOR is commutative, `x ^ x == 0`, and `x ^ 0 == x`. XOR all values; paired values cancel, including negative values.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class SingleNumber {
     static int find(int[] values) {
-        if (values == null) throw new IllegalArgumentException("Input must not be null");
+        if (values == null) throw new ArgumentException("Input must not be null");
         int unique = 0;
-        for (int value : values) unique ^= value;
+        foreach (int value  in values) unique ^= value;
         return unique;
     }
 }

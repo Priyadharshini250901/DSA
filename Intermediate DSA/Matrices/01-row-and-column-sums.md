@@ -6,13 +6,15 @@ Given a rectangular integer matrix, compute the sum of every row and every colum
 ## Approach
 Traverse each cell once and add it to its row and column totals. `long` totals reduce overflow risk.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class RowAndColumnSums {
     static long[] rowSums(int[][] matrix) {
         int cols = columnCount(matrix);
-        long[] sums = new long[matrix.length];
-        for (int r = 0; r < matrix.length; r++)
+        long[] sums = new long[matrix.Length];
+        for (int r = 0; r < matrix.Length; r++)
             for (int c = 0; c < cols; c++) sums[r] += matrix[r][c];
         return sums;
     }
@@ -20,19 +22,19 @@ class RowAndColumnSums {
     static long[] columnSums(int[][] matrix) {
         int cols = columnCount(matrix);
         long[] sums = new long[cols];
-        for (int[] row : matrix)
+        foreach (int[] row  in matrix)
             for (int c = 0; c < cols; c++) sums[c] += row[c];
         return sums;
     }
 
     private static int columnCount(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        if (matrix.length > 0 && matrix[0] == null)
-            throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = matrix.length == 0 ? 0 : matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        if (matrix.Length > 0 && matrix[0] == null)
+            throw new ArgumentException("Matrix must be rectangular");
+        int cols = matrix.Length == 0 ? 0 : matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
         return cols;
     }
 }

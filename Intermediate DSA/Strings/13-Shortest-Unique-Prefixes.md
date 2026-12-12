@@ -6,40 +6,43 @@ For each word, find its shortest prefix not shared as a prefix by any other word
 ## Approach
 Insert words into a trie and count how many words pass through each node. For a word, stop at the first node with count `1`.
 
-## Java Solution
-```java
-import java.util.HashMap;
-import java.util.Map;
+## C# solution
+```csharp
+using System.Collections.Generic;
+using System.Text;
 
 public class Solution {
-    private static class TrieNode {
-        Map<Character, TrieNode> children = new HashMap<>();
-        int count;
+    private class TrieNode {
+        public Dictionary<char, TrieNode> children = new();
+        public int count;
     }
 
-    public static String[] shortestUniquePrefixes(String[] words) {
-        if (words == null) return new String[0];
+    public static string[] shortestUniquePrefixes(string[] words) {
+        if (words == null) return new string[0];
         TrieNode root = new TrieNode();
-        for (String word : words) {
+        foreach (string word  in words) {
             if (word == null) continue;
             TrieNode node = root;
-            for (int i = 0; i < word.length(); i++) {
-                node = node.children.computeIfAbsent(word.charAt(i), k -> new TrieNode());
+            for (int i = 0; i < word.Length; i++) {
+                if (!node.children.ContainsKey(word[i])) {
+                    node.children[word[i]] = new TrieNode();
+                }
+                node = node.children[word[i]];
                 node.count++;
             }
         }
-        String[] answer = new String[words.length];
-        for (int k = 0; k < words.length; k++) {
-            String word = words[k];
+        string[] answer = new string[words.Length];
+        for (int k = 0; k < words.Length; k++) {
+            string word = words[k];
             if (word == null) { answer[k] = ""; continue; }
             TrieNode node = root;
             StringBuilder prefix = new StringBuilder();
-            for (int i = 0; i < word.length(); i++) {
-                prefix.append(word.charAt(i));
-                node = node.children.get(word.charAt(i));
+            for (int i = 0; i < word.Length; i++) {
+                prefix.Append(word[i]);
+                node = node.children[word[i]];
                 if (node.count == 1) break;
             }
-            answer[k] = prefix.toString();
+            answer[k] = prefix.ToString();
         }
         return answer;
     }

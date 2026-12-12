@@ -8,14 +8,14 @@ Return the sum of the sums of every non-empty contiguous subarray.
 
 The value at index `i` appears in `(i+1)*(n-i)` subarrays. Sum each value multiplied by this contribution count.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
     public long sumOfAllSubarrays(int[] a) {
         long total = 0;
-        for (int i = 0; i < a.length; i++) {
-            total += (long) a[i] * (i + 1) * (a.length - i);
+        for (int i = 0; i < a.Length; i++) {
+            total += (long) a[i] * (i + 1) * (a.Length - i);
         }
         return total;
     }

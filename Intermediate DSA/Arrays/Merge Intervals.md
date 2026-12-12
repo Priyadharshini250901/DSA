@@ -4,33 +4,32 @@
 
 Merge all overlapping intervals and return the merged intervals sorted by start.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+```csharp
+using System;
+using System.Collections.Generic;
 
 class Solution {
     public int[][] merge(int[][] intervals) {
-        if (intervals.length == 0) return new int[0][2];
-        int[][] sorted = Arrays.copyOf(intervals, intervals.length);
-        Arrays.sort(sorted, (a, b) -> Integer.compare(a[0], b[0]));
+        if (intervals.Length == 0) return Array.Empty<int[]>();
+        int[][] sorted = (int[][])intervals.Clone();
+        Array.Sort(sorted, (a, b) => a[0].CompareTo(b[0]));
 
-        List<int[]> merged = new ArrayList<>();
+        List<int[]> merged = new();
         int start = sorted[0][0];
         int end = sorted[0][1];
-        for (int i = 1; i < sorted.length; i++) {
+        for (int i = 1; i < sorted.Length; i++) {
             if (sorted[i][0] <= end) {
-                end = Math.max(end, sorted[i][1]);
+                end = Math.Max(end, sorted[i][1]);
             } else {
-                merged.add(new int[] {start, end});
+                merged.Add(new int[] {start, end});
                 start = sorted[i][0];
                 end = sorted[i][1];
             }
         }
-        merged.add(new int[] {start, end});
-        return merged.toArray(new int[merged.size()][]);
+        merged.Add(new int[] {start, end});
+        return merged.ToArray();
     }
 }
 ```

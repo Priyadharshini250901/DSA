@@ -6,39 +6,39 @@ Check whether a string of parentheses is valid, and find the length of the longe
 ## Approach
 A stack of indices supports both tasks. For validity, every `)` must pop a `(`. For longest valid length, keep the start of an invalid boundary and update after matches.
 
-## Java Solution
-```java
-import java.util.ArrayDeque;
-import java.util.Deque;
+## C# solution
+```csharp
+using System;
+using System.Collections.Generic;
 
 public class Solution {
-    public static boolean isValidSubstring(String s) {
+    public static bool isValidSubstring(string s) {
         if (s == null) return false;
-        Deque<Character> stack = new ArrayDeque<>();
-        for (char c : s.toCharArray()) {
-            if (c == '(') stack.push(c);
+        Stack<char> stack = new();
+        foreach (char c  in s.ToCharArray()) {
+            if (c == '(') stack.Push(c);
             else if (c == ')') {
-                if (stack.isEmpty()) return false;
-                stack.pop();
+                if (stack.Count == 0) return false;
+                stack.Pop();
             } else {
                 return false;
             }
         }
-        return stack.isEmpty();
+        return stack.Count == 0;
     }
 
-    public static int longestValidParentheses(String s) {
+    public static int longestValidParentheses(string s) {
         if (s == null) return 0;
-        Deque<Integer> stack = new ArrayDeque<>();
-        stack.push(-1);
+        Stack<int> stack = new();
+        stack.Push(-1);
         int best = 0;
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (c == '(') stack.push(i);
+        for (int i = 0; i < s.Length; i++) {
+            char c = s[i];
+            if (c == '(') stack.Push(i);
             else {
-                stack.pop();
-                if (stack.isEmpty()) stack.push(i);
-                else best = Math.max(best, i - stack.peek());
+                stack.Pop();
+                if (stack.Count == 0) stack.Push(i);
+                else best = Math.Max(best, i - stack.Peek());
             }
         }
         return best;

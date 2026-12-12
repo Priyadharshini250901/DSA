@@ -4,14 +4,14 @@
 
 Return the second-largest distinct value, or `-1` if it does not exist.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
     public int secondLargest(int[] a) {
-        long largest = Long.MIN_VALUE;
-        long second = Long.MIN_VALUE;
-        for (int value : a) {
+        long largest = long.MinValue;
+        long second = long.MinValue;
+        foreach (int value  in a) {
             if (value > largest) {
                 second = largest;
                 largest = value;
@@ -19,7 +19,7 @@ class Solution {
                 second = value;
             }
         }
-        return second == Long.MIN_VALUE ? -1 : (int) second;
+        return second == long.MinValue ? -1 : (int) second;
     }
 }
 ```

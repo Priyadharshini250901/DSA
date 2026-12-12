@@ -8,20 +8,22 @@ Given daily prices, maximize profit using at most two non-overlapping buy/sell t
 
 Track the best balance after the first buy, first sale, second buy, and second sale while scanning once.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int maxProfitTwoTransactions(int[] prices) {
-        int buy1 = Integer.MIN_VALUE;
+        int buy1 = int.MinValue;
         int sell1 = 0;
-        int buy2 = Integer.MIN_VALUE;
+        int buy2 = int.MinValue;
         int sell2 = 0;
-        for (int price : prices) {
-            buy1 = Math.max(buy1, -price);
-            sell1 = Math.max(sell1, buy1 + price);
-            buy2 = Math.max(buy2, sell1 - price);
-            sell2 = Math.max(sell2, buy2 + price);
+        foreach (int price  in prices) {
+            buy1 = Math.Max(buy1, -price);
+            sell1 = Math.Max(sell1, buy1 + price);
+            buy2 = Math.Max(buy2, sell1 - price);
+            sell2 = Math.Max(sell2, buy2 + price);
         }
         return sell2;
     }

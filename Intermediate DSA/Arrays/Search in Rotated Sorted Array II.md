@@ -8,13 +8,13 @@ Determine whether `target` occurs in a sorted array rotated at an unknown pivot.
 
 Use binary search. When both ends and the midpoint are equal, discard one endpoint; otherwise identify the sorted half.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
-    public boolean search(int[] a, int target) {
+    public bool search(int[] a, int target) {
         int left = 0;
-        int right = a.length - 1;
+        int right = a.Length - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2;
             if (a[mid] == target) return true;

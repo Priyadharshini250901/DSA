@@ -4,13 +4,13 @@
 
 Return the largest index whose value is less than or equal to `x`, or `-1` if no such value exists.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
     public int floorIndex(int[] sorted, int x) {
         int left = 0;
-        int right = sorted.length - 1;
+        int right = sorted.Length - 1;
         int answer = -1;
         while (left <= right) {
             int mid = left + (right - left) / 2;

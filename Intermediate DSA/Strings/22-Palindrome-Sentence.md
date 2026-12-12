@@ -6,16 +6,16 @@ Check whether a sentence is palindromic while ignoring case and non-alphanumeric
 ## Approach
 Scan from both ends. Skip characters that are not letters or digits, normalize letters to lowercase, and compare.
 
-## Java Solution
-```java
+## C# solution
+```csharp
 public class Solution {
-    public static boolean isPalindromeSentence(String s) {
+    public static bool isPalindromeSentence(string s) {
         if (s == null) return false;
-        int left = 0, right = s.length() - 1;
+        int left = 0, right = s.Length - 1;
         while (left < right) {
-            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) left++;
-            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) right--;
-            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) return false;
+            while (left < right && !char.IsLetterOrDigit(s[left])) left++;
+            while (left < right && !char.IsLetterOrDigit(s[right])) right--;
+            if (char.ToLowerInvariant(s[left]) != char.ToLowerInvariant(s[right])) return false;
             left++; right--;
         }
         return true;

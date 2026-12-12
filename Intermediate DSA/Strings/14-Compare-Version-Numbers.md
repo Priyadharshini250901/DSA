@@ -6,27 +6,29 @@ Compare two dot-separated version strings numerically, ignoring leading zeroes a
 ## Approach
 Split on literal dots. Compare revision components after normalizing them by removing leading zeroes and comparing lengths, then lexicographically.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 public class Solution {
-    public static int compareVersion(String version1, String version2) {
-        String[] a = version1 == null ? new String[0] : version1.split("\\.", -1);
-        String[] b = version2 == null ? new String[0] : version2.split("\\.", -1);
-        int n = Math.max(a.length, b.length);
+    public static int compareVersion(string version1, string version2) {
+        string[] a = version1 == null ? new string[0] : version1.Split('.', StringSplitOptions.None);
+        string[] b = version2 == null ? new string[0] : version2.Split('.', StringSplitOptions.None);
+        int n = Math.Max(a.Length, b.Length);
         for (int i = 0; i < n; i++) {
-            String x = normalize(i < a.length ? a[i] : "0");
-            String y = normalize(i < b.length ? b[i] : "0");
-            if (x.length() != y.length()) return x.length() < y.length() ? -1 : 1;
-            int cmp = x.compareTo(y);
+            string x = normalize(i < a.Length ? a[i] : "0");
+            string y = normalize(i < b.Length ? b[i] : "0");
+            if (x.Length != y.Length) return x.Length < y.Length ? -1 : 1;
+            int cmp = x.CompareTo(y);
             if (cmp != 0) return cmp < 0 ? -1 : 1;
         }
         return 0;
     }
 
-    private static String normalize(String s) {
+    private static string normalize(string s) {
         int i = 0;
-        while (i < s.length() && s.charAt(i) == '0') i++;
-        return i == s.length() ? "0" : s.substring(i);
+        while (i < s.Length && s[i] == '0') i++;
+        return i == s.Length ? "0" : s.Substring(i);
     }
 }
 ```

@@ -6,19 +6,21 @@ Reverse the word order and remove/reduce whitespace to one space between words.
 ## Approach
 Trim the input, split on whitespace, and append words from the end, skipping empty pieces.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+using System.Text;
+
 public class Solution {
-    public static String reverseWords(String s) {
-        if (s == null) return "";
-        String[] words = s.trim().split("\s+");
-        if (words.length == 1 && words[0].isEmpty()) return "";
-        StringBuilder out = new StringBuilder();
-        for (int i = words.length - 1; i >= 0; i--) {
-            if (i < words.length - 1) out.append(' ');
-            out.append(words[i]);
+    public static string reverseWords(string s) {
+        if (string.IsNullOrWhiteSpace(s)) return "";
+        string[] words = System.Text.RegularExpressions.Regex.Split(s.Trim(), @"\s+");
+        StringBuilder output = new StringBuilder();
+        for (int i = words.Length - 1; i >= 0; i--) {
+            if (i < words.Length - 1) output.Append(' ');
+            output.Append(words[i]);
         }
-        return out.toString();
+        return output.ToString();
     }
 }
 ```

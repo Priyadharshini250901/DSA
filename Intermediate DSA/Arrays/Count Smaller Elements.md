@@ -8,17 +8,19 @@ For each array element, count the number of smaller elements to its right.
 
 Merge sort the original indices. When a right-half value is merged before a left-half value, it is smaller and contributes to that left element's count.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
-    private int[] values;
-    private int[] indices;
-    private int[] temp;
-    private int[] counts;
+    private int[] values = Array.Empty<int>();
+    private int[] indices = Array.Empty<int>();
+    private int[] temp = Array.Empty<int>();
+    private int[] counts = Array.Empty<int>();
 
     public int[] countSmaller(int[] a) {
-        int n = a.length;
+        int n = a.Length;
         values = a;
         indices = new int[n];
         temp = new int[n];
@@ -33,22 +35,22 @@ class Solution {
         int mid = left + (right - left) / 2;
         sort(left, mid);
         sort(mid, right);
-        int i = left, j = mid, out = left, movedRight = 0;
+        int i = left, j = mid, output = left, movedRight = 0;
         while (i < mid && j < right) {
             if (values[indices[j]] < values[indices[i]]) {
-                temp[out++] = indices[j++];
+                temp[output++] = indices[j++];
                 movedRight++;
             } else {
                 counts[indices[i]] += movedRight;
-                temp[out++] = indices[i++];
+                temp[output++] = indices[i++];
             }
         }
         while (i < mid) {
             counts[indices[i]] += movedRight;
-            temp[out++] = indices[i++];
+            temp[output++] = indices[i++];
         }
-        while (j < right) temp[out++] = indices[j++];
-        System.arraycopy(temp, left, indices, left, right - left);
+        while (j < right) temp[output++] = indices[j++];
+        Array.Copy(temp, left, indices, left, right - left);
     }
 }
 ```

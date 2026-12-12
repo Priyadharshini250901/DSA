@@ -8,32 +8,31 @@ Return the sum of the minimum value of every non-empty contiguous subarray, modu
 
 For each value, count subarrays where it is the minimum using monotonic stacks. The asymmetric comparisons ensure duplicate minima are counted exactly once.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.ArrayDeque;
-import java.util.Deque;
+```csharp
+using System.Collections.Generic;
 
 class Solution {
-    private static final long MOD = 1_000_000_007L;
+    private const long MOD = 1_000_000_007L;
 
     public int sumSubarrayMins(int[] a) {
-        int n = a.length;
+        int n = a.Length;
         int[] left = new int[n];
         int[] right = new int[n];
-        Deque<Integer> stack = new ArrayDeque<>();
+        Stack<int> stack = new();
 
         for (int i = 0; i < n; i++) {
-            while (!stack.isEmpty() && a[stack.peek()] >= a[i]) stack.pop();
-            left[i] = stack.isEmpty() ? i + 1 : i - stack.peek();
-            stack.push(i);
+            while (stack.Count != 0 && a[stack.Peek()] >= a[i]) stack.Pop();
+            left[i] = stack.Count == 0 ? i + 1 : i - stack.Peek();
+            stack.Push(i);
         }
 
-        stack.clear();
+        stack.Clear();
         for (int i = n - 1; i >= 0; i--) {
-            while (!stack.isEmpty() && a[stack.peek()] > a[i]) stack.pop();
-            right[i] = stack.isEmpty() ? n - i : stack.peek() - i;
-            stack.push(i);
+            while (stack.Count != 0 && a[stack.Peek()] > a[i]) stack.Pop();
+            right[i] = stack.Count == 0 ? n - i : stack.Peek() - i;
+            stack.Push(i);
         }
 
         long answer = 0;

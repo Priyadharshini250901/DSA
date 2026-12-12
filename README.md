@@ -4,7 +4,7 @@ DSA interview questions and solutions.
 
 ## Intermediate DSA
 
-The supplied intermediate DSA notes are preserved in [Reference Notes](Intermediate%20DSA/Reference%20Notes.md). Topic-specific Java answers are organized here:
+The supplied intermediate DSA notes are preserved in [Reference Notes](Intermediate%20DSA/Reference%20Notes.md). Topic-specific C# answers are organized here:
 
 - [Arrays](Intermediate%20DSA/Arrays/)
 - [Math](Intermediate%20DSA/Math/)

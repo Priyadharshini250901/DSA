@@ -8,19 +8,21 @@ Apply multiple inclusive range additions to an initially zero array and return t
 
 Use a difference array: add the increment at the range start and subtract it just after the range end. Prefix-sum the differences once.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long[] applyRangeUpdates(int length, int[][] updates) {
-        if (length < 0) throw new IllegalArgumentException("length cannot be negative");
+        if (length < 0) throw new ArgumentException("length cannot be negative");
         long[] diff = new long[length + 1];
-        for (int[] update : updates) {
+        foreach (int[] update  in updates) {
             int left = update[0];
             int right = update[1];
             int value = update[2];
             if (left < 0 || right < left || right >= length) {
-                throw new IllegalArgumentException("invalid inclusive range");
+                throw new ArgumentException("invalid inclusive range");
             }
             diff[left] += value;
             if (right + 1 < length) diff[right + 1] -= value;

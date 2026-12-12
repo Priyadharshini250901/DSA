@@ -6,22 +6,26 @@ Given a matrix and a scalar, return a new matrix in which each element is multip
 ## Approach
 Multiply each element independently. The result uses `long` values to reduce overflow risk compared with `int`.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class ScalarMatrixProduct {
     static long[][] multiply(int[][] matrix, long scalar) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        if (matrix.length > 0 && matrix[0] == null)
-            throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = matrix.length == 0 ? 0 : matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        if (matrix.Length > 0 && matrix[0] == null)
+            throw new ArgumentException("Matrix must be rectangular");
+        int cols = matrix.Length == 0 ? 0 : matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
 
-        long[][] result = new long[matrix.length][cols];
-        for (int r = 0; r < matrix.length; r++)
+        long[][] result = new long[matrix.Length][];
+        for (int r = 0; r < matrix.Length; r++) {
+            result[r] = new long[cols];
             for (int c = 0; c < cols; c++)
                 result[r][c] = (long) matrix[r][c] * scalar;
+        }
         return result;
     }
 }

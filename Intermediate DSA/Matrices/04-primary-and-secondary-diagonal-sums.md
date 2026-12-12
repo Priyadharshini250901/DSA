@@ -6,16 +6,18 @@ Find the primary (top-left to bottom-right) and secondary (top-right to bottom-l
 ## Approach
 Walk the diagonal index once. Return the two sums separately; for an odd-sized matrix, the center belongs to both diagonals.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class DiagonalSums {
     // Returns {primarySum, secondarySum}.
     static long[] sums(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        int n = matrix.length;
-        for (int[] row : matrix)
-            if (row == null || row.length != n)
-                throw new IllegalArgumentException("Matrix must be square");
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        int n = matrix.Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != n)
+                throw new ArgumentException("Matrix must be square");
 
         long primary = 0, secondary = 0;
         for (int i = 0; i < n; i++) {

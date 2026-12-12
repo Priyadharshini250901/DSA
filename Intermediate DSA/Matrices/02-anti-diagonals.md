@@ -6,30 +6,30 @@ Group the elements of a matrix by anti-diagonal, where each group has the same `
 ## Approach
 Visit sums from `0` through `rows + columns - 2`. For each sum, enumerate valid row indices in descending order; the column is `sum - row`.
 
-## Java Solution
-```java
-import java.util.ArrayList;
-import java.util.List;
+## C# solution
+```csharp
+using System;
+using System.Collections.Generic;
 
 class AntiDiagonals {
-    static List<List<Integer>> group(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        int rows = matrix.length;
+    static List<List<int>> group(int[][] matrix) {
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        int rows = matrix.Length;
         if (rows > 0 && matrix[0] == null)
-            throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = rows == 0 ? 0 : matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+            throw new ArgumentException("Matrix must be rectangular");
+        int cols = rows == 0 ? 0 : matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
 
-        List<List<Integer>> result = new ArrayList<>();
+        List<List<int>> result = new();
         for (int sum = 0; rows > 0 && cols > 0 && sum <= rows + cols - 2; sum++) {
-            List<Integer> diagonal = new ArrayList<>();
-            int firstRow = Math.min(sum, rows - 1);
-            int lastRow = Math.max(0, sum - (cols - 1));
+            List<int> diagonal = new();
+            int firstRow = Math.Min(sum, rows - 1);
+            int lastRow = Math.Max(0, sum - (cols - 1));
             for (int r = lastRow; r <= firstRow; r++)
-                diagonal.add(matrix[r][sum - r]);
-            result.add(diagonal);
+                diagonal.Add(matrix[r][sum - r]);
+            result.Add(diagonal);
         }
         return result;
     }

@@ -4,19 +4,21 @@
 Remove whitespace characters from a string.
 
 ## Approach
-Traverse once and append every character for which `Character.isWhitespace` is false. This handles regular spaces, tabs, and newline characters.
+Traverse once and append every character for which `char.IsWhiteSpace` is false. This handles regular spaces, tabs, and newline characters.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System.Text;
+
 public class Solution {
-    public static String removeSpaces(String s) {
+    public static string removeSpaces(string s) {
         if (s == null) return "";
-        StringBuilder out = new StringBuilder(s.length());
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (!Character.isWhitespace(c)) out.append(c);
+        StringBuilder output = new StringBuilder(s.Length);
+        for (int i = 0; i < s.Length; i++) {
+            char c = s[i];
+            if (!char.IsWhiteSpace(c)) output.Append(c);
         }
-        return out.toString();
+        return output.ToString();
     }
 }
 ```

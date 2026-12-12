@@ -6,14 +6,16 @@ Count occurrences of a pattern in a text, including overlapping occurrences.
 ## Approach
 Try every starting position using `indexOf(pattern, start)` and advance one character after the match.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 public class Solution {
-    public static int countOccurrences(String text, String pattern) {
-        if (text == null || pattern == null || pattern.isEmpty()) return 0;
+    public static int countOccurrences(string text, string pattern) {
+        if (text == null || pattern == null || pattern.Length == 0) return 0;
         int count = 0;
-        for (int i = 0; i + pattern.length() <= text.length(); i++) {
-            if (text.regionMatches(i, pattern, 0, pattern.length())) count++;
+        for (int i = 0; i + pattern.Length <= text.Length; i++) {
+            if (string.Compare(text, i, pattern, 0, pattern.Length, StringComparison.Ordinal) == 0) count++;
         }
         return count;
     }

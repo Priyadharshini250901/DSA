@@ -6,17 +6,17 @@ Return whether `sub` can be formed by deleting zero or more characters from `mai
 ## Approach
 Use a pointer over `sub`; scan `main` once and advance the sub pointer on matches.
 
-## Java Solution
-```java
+## C# solution
+```csharp
 public class Solution {
-    public static boolean isSubsequence(String sub, String main) {
+    public static bool isSubsequence(string sub, string main) {
         if (sub == null) sub = "";
         if (main == null) main = "";
         int i = 0;
-        for (int j = 0; j < main.length() && i < sub.length(); j++) {
-            if (sub.charAt(i) == main.charAt(j)) i++;
+        for (int j = 0; j < main.Length && i < sub.Length; j++) {
+            if (sub[i] == main[j]) i++;
         }
-        return i == sub.length();
+        return i == sub.Length;
     }
 }
 ```

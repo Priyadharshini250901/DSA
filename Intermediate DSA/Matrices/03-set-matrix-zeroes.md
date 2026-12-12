@@ -6,21 +6,23 @@ If a cell is zero, set every cell in its row and column to zero, in place.
 ## Approach
 Use the first row and first column as marker storage. Record separately whether either was originally zero, then mark and zero the remaining cells.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class SetMatrixZeroes {
     static void setZeroes(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        int rows = matrix.length;
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        int rows = matrix.Length;
         if (rows == 0) return;
-        if (matrix[0] == null) throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+        if (matrix[0] == null) throw new ArgumentException("Matrix must be rectangular");
+        int cols = matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
         if (cols == 0) return;
 
-        boolean zeroFirstRow = false, zeroFirstColumn = false;
+        bool zeroFirstRow = false, zeroFirstColumn = false;
         for (int c = 0; c < cols; c++) zeroFirstRow |= matrix[0][c] == 0;
         for (int r = 0; r < rows; r++) zeroFirstColumn |= matrix[r][0] == 0;
 

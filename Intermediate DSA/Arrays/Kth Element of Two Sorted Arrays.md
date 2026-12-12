@@ -8,29 +8,31 @@ Return the `k`th smallest element in the combined sorted order of two sorted arr
 
 Binary-search a partition in the shorter array, using the same partition invariant as the median-of-two-sorted-arrays problem.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int kthElement(int[] a, int[] b, int k) {
-        if (a.length > b.length) return kthElement(b, a, k);
-        if (k < 1 || k > a.length + b.length) {
-            throw new IllegalArgumentException("k is out of range");
+        if (a.Length > b.Length) return kthElement(b, a, k);
+        if (k < 1 || k > a.Length + b.Length) {
+            throw new ArgumentException("k is output of range");
         }
-        int low = Math.max(0, k - b.length);
-        int high = Math.min(k, a.length);
+        int low = Math.Max(0, k - b.Length);
+        int high = Math.Min(k, a.Length);
         while (low <= high) {
             int cutA = low + (high - low) / 2;
             int cutB = k - cutA;
-            int leftA = cutA == 0 ? Integer.MIN_VALUE : a[cutA - 1];
-            int rightA = cutA == a.length ? Integer.MAX_VALUE : a[cutA];
-            int leftB = cutB == 0 ? Integer.MIN_VALUE : b[cutB - 1];
-            int rightB = cutB == b.length ? Integer.MAX_VALUE : b[cutB];
-            if (leftA <= rightB && leftB <= rightA) return Math.max(leftA, leftB);
+            int leftA = cutA == 0 ? int.MinValue : a[cutA - 1];
+            int rightA = cutA == a.Length ? int.MaxValue : a[cutA];
+            int leftB = cutB == 0 ? int.MinValue : b[cutB - 1];
+            int rightB = cutB == b.Length ? int.MaxValue : b[cutB];
+            if (leftA <= rightB && leftB <= rightA) return Math.Max(leftA, leftB);
             if (leftA > rightB) high = cutA - 1;
             else low = cutA + 1;
         }
-        throw new IllegalArgumentException("inputs must be sorted");
+        throw new ArgumentException("inputs must be sorted");
     }
 }
 ```

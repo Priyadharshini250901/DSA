@@ -6,24 +6,21 @@ Return whether characters in `s` map bijectively to characters in `t` with the s
 ## Approach
 Maintain both directions: `s -> t` and `t -> s`. A mismatch or remapping in either direction rejects the strings.
 
-## Java Solution
-```java
-import java.util.HashMap;
-import java.util.Map;
+## C# solution
+```csharp
+using System.Collections.Generic;
 
 public class Solution {
-    public static boolean isIsomorphic(String s, String t) {
-        if (s == null || t == null || s.length() != t.length()) return false;
-        Map<Character, Character> forward = new HashMap<>();
-        Map<Character, Character> backward = new HashMap<>();
-        for (int i = 0; i < s.length(); i++) {
-            char a = s.charAt(i), b = t.charAt(i);
-            Character mapped = forward.get(a);
-            if (mapped != null && mapped != b) return false;
-            Character reverse = backward.get(b);
-            if (reverse != null && reverse != a) return false;
-            forward.put(a, b);
-            backward.put(b, a);
+    public static bool isIsomorphic(string s, string t) {
+        if (s == null || t == null || s.Length != t.Length) return false;
+        Dictionary<char, char> forward = new();
+        Dictionary<char, char> backward = new();
+        for (int i = 0; i < s.Length; i++) {
+            char a = s[i], b = t[i];
+            if (forward.TryGetValue(a, out char mapped) && mapped != b) return false;
+            if (backward.TryGetValue(b, out char reverse) && reverse != a) return false;
+            forward[a] = b;
+            backward[b] = a;
         }
         return true;
     }

@@ -4,17 +4,19 @@
 
 Return both the smallest and largest values in a non-empty array.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int[] minMax(int[] a) {
-        if (a.length == 0) throw new IllegalArgumentException("array must not be empty");
+        if (a.Length == 0) throw new ArgumentException("array must not be empty");
         int min = a[0];
         int max = a[0];
-        for (int value : a) {
-            min = Math.min(min, value);
-            max = Math.max(max, value);
+        foreach (int value  in a) {
+            min = Math.Min(min, value);
+            max = Math.Max(max, value);
         }
         return new int[] {min, max};
     }

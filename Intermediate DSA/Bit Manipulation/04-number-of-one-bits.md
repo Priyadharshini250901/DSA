@@ -4,13 +4,15 @@
 Count the set bits (bits equal to `1`) in an integer's 32-bit representation.
 
 ## Approach
-Use `Integer.bitCount`, which counts the ones in the complete two's-complement bit pattern. A negative value is therefore counted across all 32 bits.
+Use `BitOperations.PopCount`, which counts the ones in the complete two's-complement bit pattern. A negative value is therefore counted across all 32 bits.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System.Numerics;
+
 class NumberOfOneBits {
     static int count(int value) {
-        return Integer.bitCount(value);
+        return BitOperations.PopCount(unchecked((uint)value));
     }
 }
 ```

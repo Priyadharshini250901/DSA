@@ -8,12 +8,12 @@ Return the smallest positive integer absent from an unsorted integer array.
 
 Place each value `v` in position `v-1` when it falls in `[1,n]`. The first index not containing `i+1` gives the answer.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
     public int firstMissingPositive(int[] a) {
-        int n = a.length;
+        int n = a.Length;
         for (int i = 0; i < n; i++) {
             while (a[i] >= 1 && a[i] <= n && a[a[i] - 1] != a[i]) {
                 int target = a[i] - 1;

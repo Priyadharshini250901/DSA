@@ -8,16 +8,18 @@ Allocate contiguous books to `students` non-empty groups, minimizing the maximum
 
 Binary-search the maximum page allowance. A greedy scan determines whether the books can be split into at most the requested number of groups.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long minimumMaximumPages(int[] pages, int students) {
-        if (students <= 0 || pages.length < students) return -1;
+        if (students <= 0 || pages.Length < students) return -1;
         long low = 0, high = 0;
-        for (int value : pages) {
-            if (value < 0) throw new IllegalArgumentException("pages cannot be negative");
-            low = Math.max(low, value);
+        foreach (int value  in pages) {
+            if (value < 0) throw new ArgumentException("pages cannot be negative");
+            low = Math.Max(low, value);
             high += value;
         }
         while (low < high) {
@@ -31,7 +33,7 @@ class Solution {
     private int groupsNeeded(int[] pages, long limit) {
         int groups = 1;
         long sum = 0;
-        for (int value : pages) {
+        foreach (int value  in pages) {
             if (sum + value > limit) {
                 groups++;
                 sum = 0;

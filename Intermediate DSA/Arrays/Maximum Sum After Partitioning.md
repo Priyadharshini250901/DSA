@@ -8,19 +8,21 @@ Partition an integer array into contiguous groups of length at most `k`. Replace
 
 Dynamic programming computes the best score for every suffix. Try each permitted first-group length and extend the current maximum.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long maxSumAfterPartitioning(int[] a, int k) {
-        if (k <= 0) throw new IllegalArgumentException("k must be positive");
-        long[] best = new long[a.length + 1];
-        for (int start = a.length - 1; start >= 0; start--) {
-            int max = Integer.MIN_VALUE;
-            best[start] = Long.MIN_VALUE;
-            for (int length = 1; length <= k && start + length <= a.length; length++) {
-                max = Math.max(max, a[start + length - 1]);
-                best[start] = Math.max(best[start],
+        if (k <= 0) throw new ArgumentException("k must be positive");
+        long[] best = new long[a.Length + 1];
+        for (int start = a.Length - 1; start >= 0; start--) {
+            int max = int.MinValue;
+            best[start] = long.MinValue;
+            for (int length = 1; length <= k && start + length <= a.Length; length++) {
+                max = Math.Max(max, a[start + length - 1]);
+                best[start] = Math.Max(best[start],
                         (long) max * length + best[start + length]);
             }
         }

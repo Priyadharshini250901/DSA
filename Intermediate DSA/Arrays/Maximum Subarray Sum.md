@@ -8,17 +8,19 @@ Find the maximum sum of any non-empty contiguous subarray.
 
 Kadane's algorithm compares extending the current subarray with starting a new one at each element.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long maxSubarraySum(int[] a) {
-        if (a.length == 0) throw new IllegalArgumentException("array must not be empty");
+        if (a.Length == 0) throw new ArgumentException("array must not be empty");
         long current = a[0];
         long best = a[0];
-        for (int i = 1; i < a.length; i++) {
-            current = Math.max(a[i], current + a[i]);
-            best = Math.max(best, current);
+        for (int i = 1; i < a.Length; i++) {
+            current = Math.Max(a[i], current + a[i]);
+            best = Math.Max(best, current);
         }
         return best;
     }

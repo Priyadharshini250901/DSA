@@ -8,15 +8,17 @@ Return the largest product formed by any two distinct array elements.
 
 The answer is either the product of the two largest values or the two smallest values (which may both be negative).
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long maximumProductPair(int[] a) {
-        if (a.length < 2) throw new IllegalArgumentException("at least two values are required");
-        long largest = Long.MIN_VALUE, secondLargest = Long.MIN_VALUE;
-        long smallest = Long.MAX_VALUE, secondSmallest = Long.MAX_VALUE;
-        for (int value : a) {
+        if (a.Length < 2) throw new ArgumentException("at least two values are required");
+        long largest = long.MinValue, secondLargest = long.MinValue;
+        long smallest = long.MaxValue, secondSmallest = long.MaxValue;
+        foreach (int value  in a) {
             if (value > largest) {
                 secondLargest = largest;
                 largest = value;
@@ -30,7 +32,7 @@ class Solution {
                 secondSmallest = value;
             }
         }
-        return Math.max(largest * secondLargest, smallest * secondSmallest);
+        return Math.Max(largest * secondLargest, smallest * secondSmallest);
     }
 }
 ```

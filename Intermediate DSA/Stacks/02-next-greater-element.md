@@ -6,22 +6,22 @@ For each array element, find the first greater element to its right. Use `-1` if
 ## Approach
 Scan from right to left with a monotonic stack of candidate values. Remove values less than or equal to the current value; the remaining top, if any, is the next greater value.
 
-## Java Solution
-```java
-import java.util.ArrayDeque;
-import java.util.Deque;
+## C# solution
+```csharp
+using System;
+using System.Collections.Generic;
 
 class NextGreaterElement {
     static int[] nextGreaterToRight(int[] values) {
-        if (values == null) throw new IllegalArgumentException("Input must not be null");
-        int[] result = new int[values.length];
-        Deque<Integer> candidates = new ArrayDeque<>();
+        if (values == null) throw new ArgumentException("Input must not be null");
+        int[] result = new int[values.Length];
+        Stack<int> candidates = new();
 
-        for (int i = values.length - 1; i >= 0; i--) {
-            while (!candidates.isEmpty() && candidates.peek() <= values[i])
-                candidates.pop();
-            result[i] = candidates.isEmpty() ? -1 : candidates.peek();
-            candidates.push(values[i]);
+        for (int i = values.Length - 1; i >= 0; i--) {
+            while (candidates.Count != 0 && candidates.Peek() <= values[i])
+                candidates.Pop();
+            result[i] = candidates.Count == 0 ? -1 : candidates.Peek();
+            candidates.Push(values[i]);
         }
         return result;
     }

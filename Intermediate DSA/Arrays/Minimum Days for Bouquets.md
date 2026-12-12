@@ -8,21 +8,23 @@ Each bouquet needs `flowersPerBouquet` adjacent flowers. Return the minimum day 
 
 Binary-search the day. A linear scan counts consecutive flowers that have bloomed by that day.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int minDays(int[] bloomDay, int bouquets, int flowersPerBouquet) {
         if (bouquets <= 0 || flowersPerBouquet <= 0) {
-            throw new IllegalArgumentException("counts must be positive");
+            throw new ArgumentException("counts must be positive");
         }
-        if ((long) bouquets * flowersPerBouquet > bloomDay.length) return -1;
+        if ((long) bouquets * flowersPerBouquet > bloomDay.Length) return -1;
 
-        int low = Integer.MAX_VALUE;
-        int high = Integer.MIN_VALUE;
-        for (int day : bloomDay) {
-            low = Math.min(low, day);
-            high = Math.max(high, day);
+        int low = int.MaxValue;
+        int high = int.MinValue;
+        foreach (int day  in bloomDay) {
+            low = Math.Min(low, day);
+            high = Math.Max(high, day);
         }
         while (low < high) {
             int day = low + (high - low) / 2;
@@ -32,10 +34,10 @@ class Solution {
         return low;
     }
 
-    private boolean canMake(int[] days, int required, int size, int day) {
+    private bool canMake(int[] days, int required, int size, int day) {
         int made = 0;
         int consecutive = 0;
-        for (int bloom : days) {
+        foreach (int bloom  in days) {
             if (bloom <= day) {
                 if (++consecutive == size) {
                     made++;

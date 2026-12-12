@@ -6,17 +6,17 @@ Return the longest prefix shared by every string in an array.
 ## Approach
 Use vertical scanning. Compare column `i` across all strings and stop at the first mismatch or end of a string.
 
-## Java Solution
-```java
+## C# solution
+```csharp
 public class Solution {
-    public static String longestCommonPrefix(String[] strs) {
-        if (strs == null || strs.length == 0) return "";
+    public static string longestCommonPrefix(string[] strs) {
+        if (strs == null || strs.Length == 0) return "";
         if (strs[0] == null) return "";
-        for (int i = 0; i < strs[0].length(); i++) {
-            char c = strs[0].charAt(i);
-            for (int j = 1; j < strs.length; j++) {
-                if (strs[j] == null || i >= strs[j].length() || strs[j].charAt(i) != c) {
-                    return strs[0].substring(0, i);
+        for (int i = 0; i < strs[0].Length; i++) {
+            char c = strs[0][i];
+            for (int j = 1; j < strs.Length; j++) {
+                if (strs[j] == null || i >= strs[j].Length || strs[j][i] != c) {
+                    return strs[0].Substring(0, i);
                 }
             }
         }

@@ -8,21 +8,20 @@ Check whether every element in `b` occurs in `a`. Duplicates in `b` require matc
 
 Count values from the first array, then consume one occurrence for every value in the second.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.HashMap;
-import java.util.Map;
+```csharp
+using System.Collections.Generic;
 
 class Solution {
-    public boolean isSubset(int[] a, int[] b) {
-        Map<Integer, Integer> counts = new HashMap<>();
-        for (int value : a) counts.merge(value, 1, Integer::sum);
+    public bool isSubset(int[] a, int[] b) {
+        Dictionary<int, int> counts = new();
+        foreach (int value  in a) counts[value] = counts.GetValueOrDefault(value) + 1;
 
-        for (int value : b) {
-            int count = counts.getOrDefault(value, 0);
+        foreach (int value  in b) {
+            int count = counts.GetValueOrDefault(value, 0);
             if (count == 0) return false;
-            counts.put(value, count - 1);
+            counts[value] = count - 1;
         }
         return true;
     }

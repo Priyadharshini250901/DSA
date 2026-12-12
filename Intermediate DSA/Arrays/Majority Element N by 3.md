@@ -8,17 +8,16 @@ Return all values that occur more than `n/3` times. There can be at most two suc
 
 Use the extended Boyer-Moore majority vote algorithm to find at most two candidates, then verify their actual frequencies.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.ArrayList;
-import java.util.List;
+```csharp
+using System.Collections.Generic;
 
 class Solution {
-    public List<Integer> majorityElements(int[] a) {
+    public List<int> majorityElements(int[] a) {
         int first = 0, second = 1;
         int countFirst = 0, countSecond = 0;
-        for (int value : a) {
+        foreach (int value  in a) {
             if (value == first) countFirst++;
             else if (value == second) countSecond++;
             else if (countFirst == 0) {
@@ -35,13 +34,13 @@ class Solution {
 
         countFirst = 0;
         countSecond = 0;
-        for (int value : a) {
+        foreach (int value  in a) {
             if (value == first) countFirst++;
             else if (value == second) countSecond++;
         }
-        List<Integer> result = new ArrayList<>();
-        if (countFirst > a.length / 3) result.add(first);
-        if (countSecond > a.length / 3) result.add(second);
+        List<int> result = new();
+        if (countFirst > a.Length / 3) result.Add(first);
+        if (countSecond > a.Length / 3) result.Add(second);
         return result;
     }
 }

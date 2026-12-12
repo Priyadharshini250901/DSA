@@ -6,25 +6,27 @@ Capitalize the first character of each segment and characters after a specified 
 ## Approach
 Use a boolean `capitalizeNext`, initially true. Letters are transformed to uppercase or lowercase based on the flag, and separators reset the flag.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System.Text;
+
 public class Solution {
-    public static String capitalizeSegments(String s, char separator) {
+    public static string capitalizeSegments(string s, char separator) {
         if (s == null) return "";
-        StringBuilder out = new StringBuilder(s.length());
-        boolean capitalizeNext = true;
-        for (char c : s.toCharArray()) {
+        StringBuilder output = new StringBuilder(s.Length);
+        bool capitalizeNext = true;
+        foreach (char c  in s.ToCharArray()) {
             if (c == separator) {
-                out.append(c);
+                output.Append(c);
                 capitalizeNext = true;
-            } else if (Character.isLetter(c)) {
-                out.append(capitalizeNext ? Character.toUpperCase(c) : Character.toLowerCase(c));
+            } else if (char.IsLetter(c)) {
+                output.Append(capitalizeNext ? char.ToUpperInvariant(c) : char.ToLowerInvariant(c));
                 capitalizeNext = false;
             } else {
-                out.append(c);
+                output.Append(c);
             }
         }
-        return out.toString();
+        return output.ToString();
     }
 }
 ```

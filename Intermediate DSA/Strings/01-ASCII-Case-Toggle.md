@@ -6,18 +6,20 @@ Convert uppercase ASCII letters to lowercase and lowercase letters to uppercase.
 ## Approach
 Process each character. For a lowercase letter add `-32`; for an uppercase letter add `32`. `char` arithmetic works independently of locale.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System.Text;
+
 public class Solution {
-    public static String toggleCase(String s) {
+    public static string toggleCase(string s) {
         if (s == null) return "";
-        StringBuilder out = new StringBuilder(s.length());
-        for (char c : s.toCharArray()) {
-            if (c >= 'a' && c <= 'z') out.append((char) (c - 32));
-            else if (c >= 'A' && c <= 'Z') out.append((char) (c + 32));
-            else out.append(c);
+        StringBuilder output = new StringBuilder(s.Length);
+        foreach (char c  in s.ToCharArray()) {
+            if (c >= 'a' && c <= 'z') output.Append((char) (c - 32));
+            else if (c >= 'A' && c <= 'Z') output.Append((char) (c + 32));
+            else output.Append(c);
         }
-        return out.toString();
+        return output.ToString();
     }
 }
 ```

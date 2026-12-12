@@ -8,22 +8,22 @@ A positive integer is colorful if the products of all contiguous digit sequences
 
 Extract the digits in their original order, then enumerate every contiguous digit sequence and store its product in a set. A duplicate product means the number is not colorful.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.HashSet;
-import java.util.Set;
+```csharp
+using System;
+using System.Collections.Generic;
 
 class Solution {
-    public boolean isColorful(long number) {
-        if (number <= 0) throw new IllegalArgumentException("number must be positive");
-        String digits = Long.toString(number);
-        Set<Long> products = new HashSet<>();
-        for (int start = 0; start < digits.length(); start++) {
+    public bool isColorful(long number) {
+        if (number <= 0) throw new ArgumentException("number must be positive");
+        string digits = number.ToString();
+        HashSet<long> products = new();
+        for (int start = 0; start < digits.Length; start++) {
             long product = 1;
-            for (int end = start; end < digits.length(); end++) {
-                product *= digits.charAt(end) - '0';
-                if (!products.add(product)) return false;
+            for (int end = start; end < digits.Length; end++) {
+                product *= digits[end] - '0';
+                if (!products.Add(product)) return false;
             }
         }
         return true;

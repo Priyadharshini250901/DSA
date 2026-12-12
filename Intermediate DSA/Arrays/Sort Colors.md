@@ -8,14 +8,16 @@ Sort an array containing only `0`, `1`, and `2` in place.
 
 Use the Dutch National Flag algorithm with low, current, and high pointers.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public void sortColors(int[] a) {
         int low = 0;
         int current = 0;
-        int high = a.length - 1;
+        int high = a.Length - 1;
         while (current <= high) {
             if (a[current] == 0) {
                 swap(a, low++, current++);
@@ -24,7 +26,7 @@ class Solution {
             } else if (a[current] == 2) {
                 swap(a, current, high--);
             } else {
-                throw new IllegalArgumentException("values must be 0, 1, or 2");
+                throw new ArgumentException("values must be 0, 1, or 2");
             }
         }
     }

@@ -6,24 +6,23 @@ Return the number of substrings of a string and optionally enumerate all of them
 ## Approach
 For each start index, extend an end index and append the slice. Non-empty substrings are counted by `n * (n + 1) / 2`.
 
-## Java Solution
-```java
-import java.util.ArrayList;
-import java.util.List;
+## C# solution
+```csharp
+using System.Collections.Generic;
 
 public class Solution {
-    public static long substringCount(String s) {
+    public static long substringCount(string s) {
         if (s == null) return 0;
-        long n = s.length();
+        long n = s.Length;
         return n * (n + 1) / 2;
     }
 
-    public static List<String> substrings(String s) {
-        List<String> result = new ArrayList<>();
+    public static List<string> substrings(string s) {
+        List<string> result = new();
         if (s == null) return result;
-        for (int i = 0; i < s.length(); i++) {
-            for (int j = i + 1; j <= s.length(); j++) {
-                result.add(s.substring(i, j));
+        for (int i = 0; i < s.Length; i++) {
+            for (int j = i + 1; j <= s.Length; j++) {
+                result.Add(s.Substring(i, j));
             }
         }
         return result;

@@ -6,20 +6,22 @@ In an array where every value appears exactly twice except for two distinct valu
 ## Approach
 XOR of the whole array is `a ^ b`, which is nonzero. Its lowest set bit marks a position where `a` and `b` differ. Partition values by that bit and XOR each group separately.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class SingleNumberIII {
     // The returned order is not specified.
     static int[] findTwo(int[] values) {
-        if (values == null) throw new IllegalArgumentException("Input must not be null");
+        if (values == null) throw new ArgumentException("Input must not be null");
         int combinedXor = 0;
-        for (int value : values) combinedXor ^= value;
+        foreach (int value  in values) combinedXor ^= value;
         if (combinedXor == 0)
-            throw new IllegalArgumentException("Expected two distinct unpaired values");
+            throw new ArgumentException("Expected two distinct unpaired values");
 
         int distinguishingBit = combinedXor & -combinedXor;
         int first = 0, second = 0;
-        for (int value : values) {
+        foreach (int value  in values) {
             if ((value & distinguishingBit) == 0) first ^= value;
             else second ^= value;
         }

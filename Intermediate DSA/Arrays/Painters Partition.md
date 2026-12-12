@@ -8,18 +8,20 @@ Partition boards in their original order among at most `k` painters to minimize 
 
 Binary-search the maximum allowed length and greedily count the painters needed. This version returns the minimum maximum length (without a time-per-unit multiplier).
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long minimumMaximumLength(int[] boards, int k) {
-        if (k <= 0 || boards.length == 0) {
-            throw new IllegalArgumentException("boards and painters must be non-empty");
+        if (k <= 0 || boards.Length == 0) {
+            throw new ArgumentException("boards and painters must be non-empty");
         }
         long low = 0, high = 0;
-        for (int length : boards) {
-            if (length < 0) throw new IllegalArgumentException("length cannot be negative");
-            low = Math.max(low, length);
+        foreach (int length  in boards) {
+            if (length < 0) throw new ArgumentException("length cannot be negative");
+            low = Math.Max(low, length);
             high += length;
         }
         while (low < high) {
@@ -33,7 +35,7 @@ class Solution {
     private int paintersNeeded(int[] boards, long limit) {
         int painters = 1;
         long sum = 0;
-        for (int length : boards) {
+        foreach (int length  in boards) {
             if (sum + length > limit) {
                 painters++;
                 sum = 0;

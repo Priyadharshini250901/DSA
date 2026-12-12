@@ -6,20 +6,21 @@ Find the `n`th magic number, where the sequence is formed by representing positi
 ## Approach
 Process `n`'s bits from least significant to most significant. Add the corresponding power of five for each set bit. `BigInteger` avoids overflow for large results.
 
-## Java Solution
-```java
-import java.math.BigInteger;
+## C# solution
+```csharp
+using System;
+using System.Numerics;
 
 class NthMagicNumber {
-    static BigInteger find(long n) {
-        if (n <= 0) throw new IllegalArgumentException("n must be positive");
-        BigInteger result = BigInteger.ZERO;
-        BigInteger power = BigInteger.valueOf(5);
+    static BigInteger Find(long n) {
+        if (n <= 0) throw new ArgumentException("n must be positive");
+        BigInteger result = BigInteger.Zero;
+        BigInteger power = new BigInteger(5);
 
         while (n > 0) {
-            if ((n & 1L) != 0) result = result.add(power);
+            if ((n & 1L) != 0) result += power;
             n >>>= 1;
-            if (n > 0) power = power.multiply(BigInteger.valueOf(5));
+            if (n > 0) power *= new BigInteger(5);
         }
         return result;
     }

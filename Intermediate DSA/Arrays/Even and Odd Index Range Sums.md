@@ -8,17 +8,19 @@ Answer queries for the sum of values at even indices and odd indices in an inclu
 
 Maintain separate prefix sums for even and odd indices. Return the difference between the prefix values at the range boundaries.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class ParityRangeSums {
-    private final long[] evenPrefix;
-    private final long[] oddPrefix;
+    private readonly long[] evenPrefix;
+    private readonly long[] oddPrefix;
 
     public ParityRangeSums(int[] values) {
-        evenPrefix = new long[values.length + 1];
-        oddPrefix = new long[values.length + 1];
-        for (int i = 0; i < values.length; i++) {
+        evenPrefix = new long[values.Length + 1];
+        oddPrefix = new long[values.Length + 1];
+        for (int i = 0; i < values.Length; i++) {
             evenPrefix[i + 1] = evenPrefix[i];
             oddPrefix[i + 1] = oddPrefix[i];
             if ((i & 1) == 0) evenPrefix[i + 1] += values[i];
@@ -27,8 +29,8 @@ class ParityRangeSums {
     }
 
     public long[] sums(int left, int right) {
-        if (left < 0 || right < left || right + 1 >= evenPrefix.length) {
-            throw new IndexOutOfBoundsException("invalid inclusive range");
+        if (left < 0 || right < left || right + 1 >= evenPrefix.Length) {
+            throw new IndexOutOfRangeException("invalid inclusive range");
         }
         return new long[] {
             evenPrefix[right + 1] - evenPrefix[left],

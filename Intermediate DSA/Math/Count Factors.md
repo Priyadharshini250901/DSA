@@ -8,13 +8,15 @@ Return the number of positive factors of a given integer `n`.
 
 Check divisor pairs up to `sqrt(n)`. A divisor smaller than the square root contributes two factors; a perfect-square root contributes one.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int countFactors(int n) {
         if (n <= 0) {
-            throw new IllegalArgumentException("n must be positive");
+            throw new ArgumentException("n must be positive");
         }
 
         int count = 0;

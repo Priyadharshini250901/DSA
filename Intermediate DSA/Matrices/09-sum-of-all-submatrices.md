@@ -6,18 +6,20 @@ Compute the sum of the elements over every contiguous rectangular submatrix.
 ## Approach
 An element at `(r, c)` appears in `(r + 1)(rows - r)(c + 1)(columns - c)` submatrices. Multiply its value by that contribution and add it once.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class SumOfAllSubmatrices {
     static long sumOfAll(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        int rows = matrix.length;
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        int rows = matrix.Length;
         if (rows > 0 && matrix[0] == null)
-            throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = rows == 0 ? 0 : matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+            throw new ArgumentException("Matrix must be rectangular");
+        int cols = rows == 0 ? 0 : matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
 
         long total = 0;
         for (int r = 0; r < rows; r++) {

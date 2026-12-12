@@ -8,18 +8,18 @@ Return the `k`th smallest element, counting duplicates.
 
 Sort a copy to preserve the input array, then read the element at index `k-1`.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.Arrays;
+```csharp
+using System;
 
 class Solution {
     public int kthSmallest(int[] values, int k) {
-        if (k < 1 || k > values.length) {
-            throw new IllegalArgumentException("k must be between 1 and array length");
+        if (k < 1 || k > values.Length) {
+            throw new ArgumentException("k must be between 1 and array length");
         }
-        int[] sorted = values.clone();
-        Arrays.sort(sorted);
+        int[] sorted = (int[])values.Clone();
+        Array.Sort(sorted);
         return sorted[k - 1];
     }
 }

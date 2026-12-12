@@ -6,18 +6,20 @@ Given a binary matrix whose rows are sorted in non-decreasing order, return the 
 ## Approach
 Binary-search each row for its first `1`. The row with the smallest such column has the most ones; strict comparison preserves the first row on ties.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class RowWithMaximumOnes {
     static int findRow(int[][] matrix) {
-        if (matrix == null) throw new IllegalArgumentException("Matrix must not be null");
-        int rows = matrix.length;
+        if (matrix == null) throw new ArgumentException("Matrix must not be null");
+        int rows = matrix.Length;
         if (rows > 0 && matrix[0] == null)
-            throw new IllegalArgumentException("Matrix must be rectangular");
-        int cols = rows == 0 ? 0 : matrix[0].length;
-        for (int[] row : matrix)
-            if (row == null || row.length != cols)
-                throw new IllegalArgumentException("Matrix must be rectangular");
+            throw new ArgumentException("Matrix must be rectangular");
+        int cols = rows == 0 ? 0 : matrix[0].Length;
+        foreach (int[] row  in matrix)
+            if (row == null || row.Length != cols)
+                throw new ArgumentException("Matrix must be rectangular");
 
         int bestRow = -1, bestFirstOne = cols;
         for (int r = 0; r < rows; r++) {

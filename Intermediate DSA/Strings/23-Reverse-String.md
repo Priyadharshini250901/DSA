@@ -6,16 +6,16 @@ Return a string with characters in reverse order.
 ## Approach
 Swap characters using two pointers.
 
-## Java Solution
-```java
+## C# solution
+```csharp
 public class Solution {
-    public static String reverseString(String s) {
+    public static string reverseString(string s) {
         if (s == null) return "";
-        char[] chars = s.toCharArray();
-        for (int left = 0, right = chars.length - 1; left < right; left++, right--) {
+        char[] chars = s.ToCharArray();
+        for (int left = 0, right = chars.Length - 1; left < right; left++, right--) {
             char temp = chars[left]; chars[left] = chars[right]; chars[right] = temp;
         }
-        return new String(chars);
+        return new string(chars);
     }
 }
 ```

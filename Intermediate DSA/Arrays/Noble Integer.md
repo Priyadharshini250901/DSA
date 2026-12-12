@@ -8,17 +8,17 @@ Find whether an array contains a value `x` such that exactly `x` array elements 
 
 Sort the array and inspect each distinct value. At index `i`, the number of greater values is `n-i-1`.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.Arrays;
+```csharp
+using System;
 
 class Solution {
-    public boolean hasNobleInteger(int[] a) {
-        Arrays.sort(a);
-        for (int i = 0; i < a.length; i++) {
-            if (i + 1 < a.length && a[i] == a[i + 1]) continue;
-            if (a[i] == a.length - i - 1) return true;
+    public bool hasNobleInteger(int[] a) {
+        Array.Sort(a);
+        for (int i = 0; i < a.Length; i++) {
+            if (i + 1 < a.Length && a[i] == a[i + 1]) continue;
+            if (a[i] == a.Length - i - 1) return true;
         }
         return false;
     }

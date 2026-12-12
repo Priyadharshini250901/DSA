@@ -8,24 +8,22 @@ Return values that are greater than or equal to every value to their right. The 
 
 Scan from right to left while maintaining the maximum seen so far, then reverse the collected values to restore their original order.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+```csharp
+using System.Collections.Generic;
 
 class Solution {
-    public List<Integer> leaders(int[] a) {
-        List<Integer> result = new ArrayList<>();
-        int maxRight = Integer.MIN_VALUE;
-        for (int i = a.length - 1; i >= 0; i--) {
+    public List<int> leaders(int[] a) {
+        List<int> result = new();
+        int maxRight = int.MinValue;
+        for (int i = a.Length - 1; i >= 0; i--) {
             if (a[i] >= maxRight) {
-                result.add(a[i]);
+                result.Add(a[i]);
                 maxRight = a[i];
             }
         }
-        Collections.reverse(result);
+        result.Reverse();
         return result;
     }
 }

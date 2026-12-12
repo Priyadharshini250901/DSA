@@ -6,15 +6,15 @@ Find the length of the longest proper prefix of a string that is also a suffix. 
 ## Approach
 Build the KMP prefix table. If the final table value equals `n`, subtract it? For the full-string case, search the fallback `lps[n - 1]`; the proper answer is the fallback value.
 
-## Java Solution
-```java
+## C# solution
+```csharp
 public class Solution {
-    public static int longestProperPrefixSuffix(String s) {
-        if (s == null || s.length() == 0) return 0;
-        int n = s.length();
+    public static int longestProperPrefixSuffix(string s) {
+        if (s == null || s.Length == 0) return 0;
+        int n = s.Length;
         int[] lps = new int[n];
         for (int i = 1, len = 0; i < n; ) {
-            if (s.charAt(i) == s.charAt(len)) lps[i++] = ++len;
+            if (s[i] == s[len]) lps[i++] = ++len;
             else if (len > 0) len = lps[len - 1];
             else lps[i++] = 0;
         }

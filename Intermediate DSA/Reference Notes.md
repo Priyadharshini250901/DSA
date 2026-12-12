@@ -1,6 +1,6 @@
 # Intermediate DSA Reference Notes
 
-Extracted from the supplied `Intermediate_DSA.docx`. Problem-specific Java solutions are organized in the neighboring topic folders.
+Extracted from the supplied `Intermediate_DSA.docx`. Problem-specific C# solutions are organized in the neighboring topic folders.
 
 Intermediate DSA
 

@@ -4,36 +4,35 @@
 Demonstrate the fundamental last-in, first-out stack operations: push, pop, peek, and checking whether the stack is empty.
 
 ## Approach
-Use Java's `ArrayDeque` through the `Deque` interface. Its `push`, `pop`, and `peek` methods operate on the front of the deque as a stack. Check for emptiness before removing or inspecting an element.
+Use C#'s `Stack<T>`. Its `push`, `pop`, and `peek` methods operate on the front of the deque as a stack. Check for emptiness before removing or inspecting an element.
 
-## Java Solution
-```java
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.NoSuchElementException;
+## C# solution
+```csharp
+using System;
+using System.Collections.Generic;
 
 class StackBasics {
-    static void push(Deque<Integer> stack, int value) {
-        stack.push(value);
+    static void push(Stack<int> stack, int value) {
+        stack.Push(value);
     }
 
-    static int pop(Deque<Integer> stack) {
-        if (stack.isEmpty()) throw new NoSuchElementException("Stack is empty");
-        return stack.pop();
+    static int pop(Stack<int> stack) {
+        if (stack.Count == 0) throw new InvalidOperationException("Stack is empty");
+        return stack.Pop();
     }
 
-    static int peek(Deque<Integer> stack) {
-        if (stack.isEmpty()) throw new NoSuchElementException("Stack is empty");
-        return stack.peek();
+    static int peek(Stack<int> stack) {
+        if (stack.Count == 0) throw new InvalidOperationException("Stack is empty");
+        return stack.Peek();
     }
 
-    public static void main(String[] args) {
-        Deque<Integer> stack = new ArrayDeque<>();
+    public static void main(string[] args) {
+        Stack<int> stack = new();
         push(stack, 10);
         push(stack, 20);
-        System.out.println(peek(stack)); // 20; does not remove it
-        System.out.println(pop(stack));  // 20
-        System.out.println(stack.isEmpty()); // false
+        Console.WriteLine(peek(stack)); // 20; does not remove it
+        Console.WriteLine(pop(stack));  // 20
+        Console.WriteLine(stack.Count == 0); // false
     }
 }
 ```

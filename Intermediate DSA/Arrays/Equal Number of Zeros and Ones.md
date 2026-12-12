@@ -8,25 +8,25 @@ Count contiguous subarrays in a binary array that contain equal numbers of zeroe
 
 Treat each `0` as `-1`. The valid subarrays are exactly the zero-sum subarrays, which can be counted with prefix-sum frequencies.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.HashMap;
-import java.util.Map;
+```csharp
+using System;
+using System.Collections.Generic;
 
 class Solution {
     public long countEqualZeroOne(int[] a) {
-        Map<Integer, Long> frequency = new HashMap<>();
-        frequency.put(0, 1L);
+        Dictionary<int, long> frequency = new();
+        frequency[0] = 1L;
         int sum = 0;
         long count = 0;
-        for (int value : a) {
+        foreach (int value  in a) {
             if (value != 0 && value != 1) {
-                throw new IllegalArgumentException("array must be binary");
+                throw new ArgumentException("array must be binary");
             }
             sum += (value == 0) ? -1 : 1;
-            count += frequency.getOrDefault(sum, 0L);
-            frequency.merge(sum, 1L, Long::sum);
+            count += frequency.GetValueOrDefault(sum, 0L);
+            frequency[sum] = frequency.GetValueOrDefault(sum) + 1L;
         }
         return count;
     }

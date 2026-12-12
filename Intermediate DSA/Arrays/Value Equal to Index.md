@@ -8,13 +8,13 @@ In a sorted array of distinct integers, return an index `i` for which `a[i] == i
 
 Binary search works because distinct sorted integers make `a[i]-i` monotonic.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
 class Solution {
     public int valueEqualToIndex(int[] a) {
         int left = 0;
-        int right = a.length - 1;
+        int right = a.Length - 1;
         while (left <= right) {
             int mid = left + (right - left) / 2;
             if (a[mid] == mid) return mid;

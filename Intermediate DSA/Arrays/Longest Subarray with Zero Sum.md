@@ -8,22 +8,25 @@ Return the length of the longest contiguous subarray whose sum is zero.
 
 Repeated prefix sums delimit zero-sum ranges. Store the first index of each prefix sum.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.HashMap;
-import java.util.Map;
+```csharp
+using System;
+using System.Collections.Generic;
 
 class Solution {
     public int largestZeroSumSubarray(int[] a) {
-        Map<Long, Integer> firstIndex = new HashMap<>();
-        firstIndex.put(0L, -1);
+        Dictionary<long, int> firstIndex = new();
+        firstIndex[0L] = -1;
         long sum = 0;
         int best = 0;
-        for (int i = 0; i < a.length; i++) {
+        for (int i = 0; i < a.Length; i++) {
             sum += a[i];
-            Integer first = firstIndex.putIfAbsent(sum, i);
-            if (first != null) best = Math.max(best, i - first);
+            if (firstIndex.TryGetValue(sum, out int first)) {
+                best = Math.Max(best, i - first);
+            } else {
+                firstIndex[sum] = i;
+            }
         }
         return best;
     }

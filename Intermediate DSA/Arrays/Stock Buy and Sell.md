@@ -4,16 +4,18 @@
 
 Return the maximum profit from one buy followed by one sell. If no positive profit is possible, return zero.
 
-## Java solution
+## C# solution
 
-```java
+```csharp
+using System;
+
 class Solution {
     public int maxProfit(int[] prices) {
-        int minPrice = Integer.MAX_VALUE;
+        int minPrice = int.MaxValue;
         int best = 0;
-        for (int price : prices) {
-            minPrice = Math.min(minPrice, price);
-            best = Math.max(best, price - minPrice);
+        foreach (int price  in prices) {
+            minPrice = Math.Min(minPrice, price);
+            best = Math.Max(best, price - minPrice);
         }
         return best;
     }
@@ -26,12 +28,14 @@ Time: `O(n)`; space: `O(1)`.
 
 When multiple transactions are allowed but positions cannot overlap, sum every positive day-to-day increase:
 
-```java
+```csharp
+using System;
+
 class Solution {
     public long maxProfitUnlimited(int[] prices) {
         long profit = 0;
-        for (int i = 1; i < prices.length; i++) {
-            profit += Math.max(0, prices[i] - prices[i - 1]);
+        for (int i = 1; i < prices.Length; i++) {
+            profit += Math.Max(0, prices[i] - prices[i - 1]);
         }
         return profit;
     }

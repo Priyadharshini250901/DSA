@@ -8,22 +8,21 @@ Count contiguous subarrays whose sum equals `k`, including arrays with negative 
 
 For each prefix sum, add the number of earlier prefix sums equal to `sum-k`.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.HashMap;
-import java.util.Map;
+```csharp
+using System.Collections.Generic;
 
 class Solution {
     public long countSubarrays(int[] a, long k) {
-        Map<Long, Long> frequency = new HashMap<>();
-        frequency.put(0L, 1L);
+        Dictionary<long, long> frequency = new();
+        frequency[0L] = 1L;
         long sum = 0;
         long count = 0;
-        for (int value : a) {
+        foreach (int value  in a) {
             sum += value;
-            count += frequency.getOrDefault(sum - k, 0L);
-            frequency.merge(sum, 1L, Long::sum);
+            count += frequency.GetValueOrDefault(sum - k, 0L);
+            frequency[sum] = frequency.GetValueOrDefault(sum) + 1L;
         }
         return count;
     }

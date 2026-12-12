@@ -4,19 +4,21 @@
 Convert a signed decimal `long` to a base-2 string and parse a signed base-2 string as a decimal `long`.
 
 ## Approach
-Java's radix-aware `Long` methods handle conversion, range checks, and invalid input. A minus sign denotes a negative value; this is signed notation, not a fixed-width two's-complement bit string.
+.NET's radix-aware conversion methods handle conversion, range checks, and invalid input. A minus sign denotes a negative value; this is signed notation, not a fixed-width two's-complement bit string.
 
-## Java Solution
-```java
+## C# solution
+```csharp
+using System;
+
 class DecimalBinaryConversions {
-    static String decimalToBinary(long value) {
-        return Long.toString(value, 2);
+    static string decimalToBinary(long value) {
+        return Convert.ToString(value, 2);
     }
 
-    static long binaryToDecimal(String binary) {
-        if (binary == null || binary.isEmpty())
-            throw new IllegalArgumentException("Binary string must not be empty");
-        return Long.parseLong(binary, 2);
+    static long binaryToDecimal(string binary) {
+        if (binary == null || binary.Length == 0)
+            throw new ArgumentException("Binary string must not be empty");
+        return Convert.ToInt64(binary, 2);
     }
 }
 ```

@@ -8,22 +8,22 @@ In one operation, replace any array element with any integer. Return the minimum
 
 Keep the longest strictly increasing subsequence unchanged and replace every other element.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.Arrays;
+```csharp
+using System;
 
 class Solution {
     public int minOperations(int[] a) {
-        int[] tails = new int[a.length];
+        int[] tails = new int[a.Length];
         int size = 0;
-        for (int value : a) {
-            int index = Arrays.binarySearch(tails, 0, size, value);
+        foreach (int value  in a) {
+            int index = Array.BinarySearch(tails, 0, size, value);
             if (index < 0) index = -index - 1;
             tails[index] = value;
             if (index == size) size++;
         }
-        return a.length - size;
+        return a.Length - size;
     }
 }
 ```

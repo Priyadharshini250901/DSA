@@ -8,15 +8,15 @@ Given citation counts, find the largest `h` such that at least `h` papers have `
 
 Sort counts and find the first position where the remaining paper count is no larger than the current citation count.
 
-## Java solution
+## C# solution
 
-```java
-import java.util.Arrays;
+```csharp
+using System;
 
 class Solution {
     public int hIndex(int[] citations) {
-        Arrays.sort(citations);
-        int n = citations.length;
+        Array.Sort(citations);
+        int n = citations.Length;
         for (int i = 0; i < n; i++) {
             int papers = n - i;
             if (citations[i] >= papers) return papers;
